@@ -1,0 +1,34 @@
+{
+  "plugin": "org.smartide.plugin.editor",
+  "run": "echo 'change command from .si.json file'",
+  "intelligence": {
+    ".tsx": {
+      "enabled": true,
+      "run": "typescript-language-server --stdio"
+    },
+    ".py": {
+      "enabled": true,
+      "run": "pylsp"
+    },
+    ".yml": {
+      "enabled": true,
+      "run": "yaml-language-server --stdio"
+    },
+    ".yaml": {
+      "enabled": true,
+      "run": "yaml-language-server --stdio"
+    },
+    ".sh": {
+      "enabled": true,
+      "run": "bash-language-server start"
+    },
+    ".css": {
+      "enabled": true,
+      "run": "vscode-css-language-server --stdio"
+    },
+    ".js": {
+      "enabled": true,
+      "run": "typescript-language-server --stdio"
+    }
+  }
+}
