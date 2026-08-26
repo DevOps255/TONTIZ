@@ -1,0 +1,6 @@
+services:
+  floci:
+    image: floci/floci:latest
+    ports: ["127.0.0.1:4566:4566"]
+    # Needed to start the k3s container behind EKS; local learning only
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock"]
