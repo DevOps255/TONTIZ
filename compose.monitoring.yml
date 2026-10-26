@@ -1,0 +1,25 @@
+services:
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes:
+      - ./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./ops/alerts.yml:/etc/prometheus/alerts.yml:ro
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    volumes: ["./ops/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro"]
+    secrets: [slack_webhook]
+  loki:
+    image: grafana/loki:3.5.5
+  alloy:
+    image: grafana/alloy:v1.10.2
+    # The Docker socket grants wide access to the host: local learning only
+    volumes:
+      - ./ops/config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+  grafana:
+    image: grafana/grafana:12.1.1
+    ports: ["127.0.0.1:3001:3000"]
+    environment: { GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_PASSWORD:?set it in .env}" }
+    volumes: ["./ops/grafana:/etc/grafana/provisioning:ro"]
+secrets:
+  slack_webhook: { environment: SLACK_WEBHOOK_URL }

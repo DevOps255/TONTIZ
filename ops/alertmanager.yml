@@ -1,0 +1,10 @@
+route:
+  receiver: slack
+  group_by: [alertname]
+  repeat_interval: 4h
+receivers:
+  - name: slack
+    slack_configs:
+      # Read from a secret file so the webhook URL is never committed
+      - api_url_file: /run/secrets/slack_webhook
+        send_resolved: true
