@@ -29,6 +29,10 @@
     ".js": {
       "enabled": true,
       "run": "typescript-language-server --stdio"
+    },
+    ".md": {
+      "enabled": false,
+      "run": "marksman server"
     }
   }
 }
