@@ -1,0 +1,11 @@
+groups:
+  - name: api
+    rules:
+      - alert: ApiDown
+        expr: up{job="api"} == 0
+        for: 2m
+      - alert: ServerErrors
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) > 0.05
+        for: 5m
+      - alert: LoginFailureBurst
+        expr: increase(tontine_login_failures_total[10m]) > 50

@@ -1,0 +1,20 @@
+// Ship every container's logs to Loki
+discovery.docker "all" { host = "unix:///var/run/docker.sock" }
+
+discovery.relabel "all" {
+  targets = discovery.docker.all.targets
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label  = "service"
+  }
+}
+
+loki.source.docker "all" {
+  host       = "unix:///var/run/docker.sock"
+  targets    = discovery.relabel.all.output
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint { url = "http://loki:3100/loki/api/v1/push" }
+}

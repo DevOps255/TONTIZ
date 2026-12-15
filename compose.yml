@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_PASSWORD: "${DB_PASSWORD:?set it in .env}" }
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "postgres"], interval: 5s }
+  web:
+    build: ./apps/web
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
+  api:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      DATABASE_URL: "postgresql://postgres:${DB_PASSWORD}@db/postgres"
+      WEBHOOK_SECRET: "${WEBHOOK_SECRET:?set it in .env}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      COOKIE_SECURE: "${COOKIE_SECURE:-1}"
+    depends_on: { db: { condition: service_healthy } }
+volumes: { pgdata: {} }
